@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Runtime ma'lumotlari (parollar, kameralar, yozuvlar)
+/*.json
+.tmp-*
+history/
+uploads/
+
+# Model fayllari
+models/*
+!models/.gitkeep
+
+# Cache and temporary files
+*.log
+logs/
+cache/
+temp/
+tmp/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp

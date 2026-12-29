@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirish — RAQA</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+  <link rel="stylesheet" href="/static/style.css?v=20261116-5">
+</head>
+<body>
+  <div class="bg-glow bg-glow-a"></div>
+  <div class="bg-glow bg-glow-b"></div>
+
+  <main class="login-page">
+    <div class="login-shell">
+      <section class="login-hero">
+        <div class="login-brand">
+          <div class="brand-mark">👁️</div>
+          <div>
+            <h1>RAQA</h1>
+            <p>Computer Vision platformasi</p>
+          </div>
+        </div>
+
+        <div>
+          <h2>Xavfsizlikni<br><em>real vaqtda</em> nazorat qiling</h2>
+          <p class="lead">
+            Hikvision kameralaridan oqim avtomatik olinadi. Yong'in, tutun,
+            kaska va odam soni bir vaqtning o'zida aniqlanadi.
+          </p>
+        </div>
+
+        <div class="login-features">
+          <div class="login-feature"><span class="dot">🔥</span> Yong'in va tutunni 3 sekundlik tasdiqlash</div>
+          <div class="login-feature"><span class="dot">🪖</span> Kaska nazorati va odamlar soni</div>
+          <div class="login-feature"><span class="dot">🔔</span> Har bir model uchun ovozli signal</div>
+          <div class="login-feature"><span class="dot">📊</span> CPU, GPU va RAM realtime monitoringi</div>
+        </div>
+      </section>
+
+      <section class="login-form">
+        <h3>Tizimga kirish</h3>
+        <p class="sub">Davom etish uchun login va parolingizni kiriting.</p>
+
+        <div id="login-error" class="login-error"></div>
+
+        <form id="login-form" autocomplete="on">
+          <div class="field">
+            <label for="username">Login</label>
+            <input class="input" id="username" name="username" type="text" placeholder="admin" autocomplete="username" required autofocus>
+          </div>
+          <div class="field">
+            <label for="password">Parol</label>
+            <input class="input" id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+          </div>
+          <button class="btn btn-primary btn-block login-submit" id="login-submit" type="submit">
+            Kirish
+          </button>
+        </form>
+
+        <div class="login-footer">RAQA · Computer Vision platformasi</div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const errorBox = document.getElementById('login-error');
+    const submit = document.getElementById('login-submit');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorBox.classList.remove('show');
+      submit.disabled = true;
+      submit.textContent = 'Kirilmoqda...';
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value,
+          }),
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.detail || 'Kirish amalga oshmadi');
+        window.location.replace('/');
+      } catch (error) {
+        errorBox.textContent = error.message;
+        errorBox.classList.add('show');
+        submit.disabled = false;
+        submit.textContent = 'Kirish';
+      }
+    });
+  </script>
+</body>
+</html>
