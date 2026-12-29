@@ -25,8 +25,9 @@ Brauzer: **http://localhost:8001**
 > Birinchi kirishdan keyin **Sozlamalar → O'z parolingizni o'zgartirish**
 > orqali parolni almashtirish tavsiya etiladi.
 
-> **Modellar repoga kiritilmagan.** `best.pt`, `kaska.pt` va `person.pt`
-> fayllarini `models/` papkasiga o'zingiz joylang.
+> **Modellar Git LFS orqali saqlanadi.** `git clone` dan oldin
+> [Git LFS](https://git-lfs.com) o'rnating va `git lfs install` ni bajaring.
+> Avval klonlagan bo'lsangiz: `git lfs pull`.
 
 ## Imkoniyatlar
 

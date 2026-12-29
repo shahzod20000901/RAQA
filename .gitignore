@@ -13,6 +13,9 @@ uploads/
 # Model fayllari
 models/*
 !models/.gitkeep
+!models/best.pt
+!models/kaska.pt
+!models/person.pt
 
 # Cache and temporary files
 *.log
